@@ -33,6 +33,7 @@ PhoBERT cần thêm thư viện, xem ghi chú cuối `requirements.txt` (máy c�
 | 4. Đặc trưng, NB + SVM | `python -m src.train_classic` |
 | 5. PhoBERT | `notebooks/02_phobert_colab.ipynb` trên máy có GPU hoặc Colab. Seed: biến môi trường `PHOBERT_SEED` (42 = mô hình dùng cho test; 43, 44 = đo dao động). Chạy không cần mở Jupyter: `PHOBERT_SEED=42 jupyter nbconvert --to notebook --execute --inplace notebooks/02_phobert_colab.ipynb` |
 | 6. Đánh giá | `python -m src.evaluate` (cần `results/error_groups.csv` để có nhóm lỗi) |
+| 6. Kiểm tra dữ liệu ba tập | `python -m src.data_checks` (độ dài, số token PhoBERT, từ ngoài từ điển, trùng lặp giữa các tập → `results/metrics/data_checks.json`; không huấn luyện gì) |
 | Demo | `python -m src.predict "máy giặt chạy êm nhưng vắt không khô"` |
 | EDA | `notebooks/01_eda.ipynb` (`jupyter nbconvert --to notebook --execute --inplace notebooks/01_eda.ipynb`) |
 | 7. Hình cho báo cáo | `python reports/make_figures.py` (chỉ đọc kết quả đã có → `results/figures/report_*.png`, `results/metrics/crawl_stats.json`) |

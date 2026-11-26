@@ -3,7 +3,8 @@
 Run: python reports/make_figures.py
 Only reads data and results that already exist (no model is trained):
   results/metrics/clean_stats.json, results/label_noise_pool.csv, results/comparison.csv,
-  results/predictions/classic_test.csv, data/processed/train.csv, data/raw/*.
+  results/predictions/classic_test.csv, results/metrics/data_lengths.csv, data/processed/train.csv,
+  data/raw/*.
 Out: results/figures/report_*.png, results/metrics/crawl_stats.json
 """
 import json
@@ -173,6 +174,30 @@ def confusion() -> None:
     save(fig, "confusion")
 
 
+def length_hist(max_len: int = 128, top: int = 200, step: int = 10) -> None:
+    """PhoBERT token count per review in the three splits; reviews longer than `top` go to the last bar."""
+    df = pd.read_csv(RES / "metrics" / "data_lengths.csv")
+    names = {"train": "Tập huấn luyện", "val": "Tập kiểm định", "test": "Tập kiểm tra"}
+    edges = np.arange(0, top + step + 1, step)
+    fig, axes = plt.subplots(1, 3, figsize=(8, 2.9), sharex=True, sharey=True)
+    for ax, (key, name) in zip(axes, names.items()):
+        n = df.loc[df["split"] == key, "tokens_phobert"]
+        share = np.histogram(n.clip(upper=top + step / 2), bins=edges)[0] / len(n) * 100
+        ax.bar(edges[:-1], share, step - 1.5, align="edge", color=BLUE)
+        ax.axvline(max_len, color=INK, linewidth=1)
+        ax.text(max_len + 4, 0.93, f"{max_len} token\n{vnum((n > max_len).mean() * 100, 1)}% dài hơn", color=INK,
+                fontsize=8, va="top", transform=ax.get_xaxis_transform())
+        grid(ax, "y")
+        ax.spines["left"].set_visible(False)
+        ax.set_title(f"{name} (n = {vnum(len(n))})", fontsize=10, color=INK, loc="left")
+        ax.set_xticks([0, 50, 100, 150, top + step / 2], ["0", "50", "100", "150", f">{top}"])
+        ax.tick_params(labelsize=8)
+    axes[0].set_ylabel("% số bình luận của tập")
+    fig.supxlabel("Số token PhoBERT của một bình luận", color=INK2, fontsize=10)
+    fig.tight_layout()
+    save(fig, "length_hist")
+
+
 def crawl_stats() -> None:
     """Counts about the crawl that are not in clean_stats.json (raw data is not committed)."""
     products = pd.read_csv(RAW / "products.csv")
@@ -193,5 +218,7 @@ if __name__ == "__main__":
     top_terms()
     macro_f1()
     confusion()
+    if (RES / "metrics" / "data_lengths.csv").exists():
+        length_hist()
     if (RAW / "products.csv").exists():
         crawl_stats()

@@ -1,6 +1,8 @@
 # Raw crawl data + HTML cache (88 MB, raw scraped pages; reproducible with src/crawl)
 data/raw/
 **/html_cache/
+# Data bundle for the Colab notebooks (contains data/raw)
+colab/du_lieu.zip
 
 # Models / checkpoints (PhoBERT 517 MB, VnCoreNLP jar, joblib; reproducible with src/ + notebook)
 models/
@@ -14,6 +16,13 @@ slides/
 
 # Report scratch table of numbers (draft only, not submitted)
 reports/_so_lieu.md
+
+# Intermediate report versions (kept on the local machine; latest version is committed)
+reports/BAO_CAO_ban_cu_05-11.*
+reports/BAO_CAO_v1.2.docx
+reports/BAO_CAO_v1.3.docx
+reports/BAO_CAO_v1.4.docx
+reports/BAO_CAO_ban_cuoi.docx
 
 # Cover sample (another assignment, only used to copy the layout)
 reports/template/*.pdf

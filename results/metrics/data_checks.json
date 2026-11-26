@@ -1,0 +1,129 @@
+{
+  "lengths": {
+    "train": {
+      "n": 5120,
+      "words_raw": {
+        "median": 13.0,
+        "mean": 22.98,
+        "p95": 73.05000000000018,
+        "max": 889
+      },
+      "tokens_clean": {
+        "median": 9.0,
+        "mean": 14.72,
+        "p95": 45.05000000000018,
+        "max": 495
+      }
+    },
+    "val": {
+      "n": 904,
+      "words_raw": {
+        "median": 13.0,
+        "mean": 23.09,
+        "p95": 75.54999999999973,
+        "max": 548
+      },
+      "tokens_clean": {
+        "median": 9.0,
+        "mean": 14.83,
+        "p95": 47.0,
+        "max": 322
+      }
+    },
+    "test": {
+      "n": 500,
+      "words_raw": {
+        "median": 15.0,
+        "mean": 25.67,
+        "p95": 85.04999999999995,
+        "max": 314
+      },
+      "tokens_clean": {
+        "median": 10.0,
+        "mean": 16.47,
+        "p95": 53.0,
+        "max": 183
+      }
+    }
+  },
+  "phobert_tokens": {
+    "max_len": 128,
+    "train": {
+      "median": 15.0,
+      "mean": 24.95,
+      "p95": 75.0,
+      "max": 956,
+      "n_over_max_len": 78,
+      "pct_over_max_len": 0.0152
+    },
+    "val": {
+      "median": 15.0,
+      "mean": 25.12,
+      "p95": 78.84999999999991,
+      "max": 524,
+      "n_over_max_len": 14,
+      "pct_over_max_len": 0.0155
+    },
+    "test": {
+      "median": 17.0,
+      "mean": 27.91,
+      "p95": 89.0,
+      "max": 281,
+      "n_over_max_len": 10,
+      "pct_over_max_len": 0.02
+    }
+  },
+  "oov": {
+    "train_vocab": 6079,
+    "val": {
+      "pct_types_oov": 0.2756,
+      "pct_tokens_oov": 0.046,
+      "reviews_with_oov": 313,
+      "reviews_all_oov": 0
+    },
+    "test": {
+      "pct_types_oov": 0.2586,
+      "pct_tokens_oov": 0.056,
+      "reviews_with_oov": 189,
+      "reviews_all_oov": 0
+    }
+  },
+  "leakage": {
+    "test_vs_train": {
+      "same_review_id": 0,
+      "same_text": 0,
+      "same_text_clean": 0,
+      "rows_with_same_text_clean": 0,
+      "rows_with_same_text_clean_median_tokens": NaN,
+      "near_dup_cos_gt_0.9": 1,
+      "max_cosine": 0.902,
+      "pct_reviews_with_shared_product": 1.0
+    },
+    "test_vs_val": {
+      "same_review_id": 0,
+      "same_text": 0,
+      "same_text_clean": 0,
+      "rows_with_same_text_clean": 0,
+      "rows_with_same_text_clean_median_tokens": NaN,
+      "near_dup_cos_gt_0.9": 0,
+      "max_cosine": 0.889,
+      "pct_reviews_with_shared_product": 1.0
+    },
+    "val_vs_train": {
+      "same_review_id": 0,
+      "same_text": 0,
+      "same_text_clean": 21,
+      "rows_with_same_text_clean": 25,
+      "rows_with_same_text_clean_median_tokens": 3.0,
+      "near_dup_cos_gt_0.9": 1,
+      "max_cosine": 0.902,
+      "pct_reviews_with_shared_product": 1.0
+    },
+    "n_products": {
+      "train": 72,
+      "val": 72,
+      "test": 71
+    }
+  },
+  "note": "near-duplicate = TF-IDF cosine on lower-cased raw text, measured only"
+}

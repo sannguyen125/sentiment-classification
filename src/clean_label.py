@@ -47,8 +47,7 @@ def is_vietnamese(t: str) -> bool:
 
 
 def dedup_exact(df: pd.DataFrame) -> tuple[pd.DataFrame, int]:
-    """Keep one copy per identical text; if copies disagree on label, keep the majority
-    label, and drop the text entirely on a tie. Returns (df, n_conflict_groups_dropped)."""
+    """Bỏ trùng y hệt; nếu các bản trùng có số sao khác nhau thì giữ nhãn đa số, hòa thì bỏ cả nhóm."""
     keep, dropped = [], 0
     for _, g in df.groupby("text_norm", sort=False):
         if len(g) == 1:
@@ -63,9 +62,7 @@ def dedup_exact(df: pd.DataFrame) -> tuple[pd.DataFrame, int]:
 
 
 def dedup_near(df: pd.DataFrame) -> tuple[pd.DataFrame, list[tuple]]:
-    """Drop later reviews whose TF-IDF cosine with an earlier kept one is > NEAR_DUP.
-    TF-IDF here only measures text similarity (no labels, no model) so fitting on the
-    whole pool is not a leak."""
+    """Bỏ gần trùng: cosine trên TF-IDF > 0,9."""
     vec = TfidfVectorizer(token_pattern=r"(?u)\b\w+\b")
     X = vec.fit_transform(df["text_norm"])  # rows are L2-normalised -> dot = cosine
     S = (X @ X.T).tocsr()
@@ -82,8 +79,7 @@ def dedup_near(df: pd.DataFrame) -> tuple[pd.DataFrame, list[tuple]]:
 
 
 def sample_gold(df: pd.DataFrame) -> pd.DataFrame:
-    """Random pass over the shuffled pool: take a review if its star quota is not full
-    and its product has < GOLD_MAX_PER_PRODUCT reviews in gold. Rejected reviews stay in pool."""
+    """Chọn 500 câu kiểm tra phân tầng theo sao, tối đa 15 câu/sản phẩm."""
     need, per_prod, take = dict(GOLD_QUOTA), {}, []
     for idx, r in df.sample(frac=1, random_state=RANDOM_STATE).iterrows():
         if need[r["star"]] > 0 and per_prod.get(r["product_id"], 0) < GOLD_MAX_PER_PRODUCT:
