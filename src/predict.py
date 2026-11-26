@@ -1,9 +1,9 @@
 """Demo: predict the sentiment of new reviews.
 
 Run: python -m src.predict "máy giặt chạy êm nhưng vắt không khô" ["..."]
-Uses the best classic model on val (read from results/metrics/val_classic.json) and, if the
-checkpoint exists and torch / transformers are installed, PhoBERT (models/phobert_best,
-RDRSegmenter or underthesea input).
+Uses the best classic model on val (read from results/metrics/val_classic.json, TF-IDF + SVM if
+that file is not present) and, if the checkpoint exists and torch / transformers are installed,
+PhoBERT (models/phobert_best, RDRSegmenter or underthesea input).
 """
 import json
 import os
@@ -18,6 +18,7 @@ DEFAULT = ["máy giặt chạy êm nhưng vắt không khô",
            "Tủ lạnh dùng tốt, giao hàng nhanh, nhân viên nhiệt tình",
            "Mới mua 1 tuần đã hư, gọi bảo hành mãi không ai tới",
            "Sản phẩm tạm được, không có gì nổi bật"]
+BEST_CLASSIC = "TF-IDF + SVM"  # best classic config on val (macro-F1 0.7905)
 
 
 def phobert_predictor():
@@ -53,7 +54,10 @@ def phobert_predictor():
 
 def best_classic() -> str:
     """Name of the best classic config on val, e.g. 'TF-IDF + SVM'."""
-    val = json.loads((RESULTS / "metrics" / "val_classic.json").read_text(encoding="utf-8"))
+    path = RESULTS / "metrics" / "val_classic.json"
+    if not path.exists():
+        return BEST_CLASSIC
+    val = json.loads(path.read_text(encoding="utf-8"))
     top = max(val["best_per_config"][1:], key=lambda r: r["macro_f1"])
     return f"{top['feature']} + {top['algo']}"
 
